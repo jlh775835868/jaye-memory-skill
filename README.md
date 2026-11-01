@@ -69,7 +69,7 @@ chmod +x install.sh && ./install.sh
 
 安装脚本会优先用仓库里的 `skills/memory/`（无需先打包 zip）；重复执行只更新 skill 文件，**不覆盖**已有 `records/`。升级后若 `AGENTS.md` 里导航块有变，脚本会替换 `<!-- dsh-memory:begin/end -->` 之间内容。
 
-发布新版本：打 git tag（如 `v0.0.2`），他人 `git pull` 后在 `packaging/` 再跑一遍安装脚本即可。
+发布新版本：更新 [CHANGELOG.md](CHANGELOG.md) 的 `[Unreleased]` → 新版本号与日期，打 tag（如 `v0.0.2`），`git push origin main --tags`；他人 `git pull` 后在 `packaging/` 再跑一遍安装脚本即可。
 
 ### 从 zip 安装
 
@@ -112,6 +112,19 @@ cp memory/MEMORY.md memory/config.yml ~/.dsh/memory/
 ```
 
 Windows 上命令名用 `python`（`python3` 可能是应用商店存根）。
+
+## Git 提交身份（GitHub 本仓库）
+
+全局 Git 配置（`user.name=jaye`、`user.email=k775835868@163.com`，以及 `credential.https://gitee.com`）面向**码云等其它仓库**。
+
+**仅在本仓库**已设置本地覆盖，提交会显示为 GitHub 账号，不与码云混用：
+
+| 项 | 值 |
+| --- | --- |
+| `user.name` | `jlh775835868` |
+| `user.email` | `jlh775835868@users.noreply.github.com` |
+
+查看：`git config --local --list`。其它目录仍用全局配置。发版说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 打包
 
