@@ -69,7 +69,7 @@ chmod +x install.sh && ./install.sh
 
 安装脚本会优先用仓库里的 `skills/memory/`（无需先打包 zip）；重复执行只更新 skill 文件，**不覆盖**已有 `records/`。升级后若 `AGENTS.md` 里导航块有变，脚本会替换 `<!-- dsh-memory:begin/end -->` 之间内容。
 
-发布新版本：打 git tag（如 `v0.1.2`），他人 `git pull` 后在 `packaging/` 再跑一遍安装脚本即可。
+发布新版本：打 git tag（如 `v0.0.2`），他人 `git pull` 后在 `packaging/` 再跑一遍安装脚本即可。
 
 ### 从 zip 安装
 
@@ -116,7 +116,7 @@ Windows 上命令名用 `python`（`python3` 可能是应用商店存根）。
 ## 打包
 
 ```powershell
-.\build-package.ps1                 # 产出 dist/dsh-memory-skill-0.1.2.zip
+.\build-package.ps1                 # 产出 dist/dsh-memory-skill-0.0.1.zip
 .\build-package.ps1 -Version 0.2.0  # 换版本号
 ```
 
