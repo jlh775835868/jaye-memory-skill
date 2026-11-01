@@ -56,14 +56,14 @@ flowchart TD
 ### 从 GitHub 安装（换电脑推荐）
 
 ```powershell
-git clone https://github.com/<你的用户名>/dsh-memory-skill.git
-cd dsh-memory-skill\packaging
+git clone https://github.com/jlh775835868/jaye-memory-skill.git
+cd jaye-memory-skill\packaging
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 ```bash
-git clone https://github.com/<你的用户名>/dsh-memory-skill.git
-cd dsh-memory-skill/packaging
+git clone https://github.com/jlh775835868/jaye-memory-skill.git
+cd jaye-memory-skill/packaging
 chmod +x install.sh && ./install.sh
 ```
 
@@ -73,7 +73,7 @@ chmod +x install.sh && ./install.sh
 
 ### 从 zip 安装
 
-在 [Releases](https://github.com/<你的用户名>/dsh-memory-skill/releases) 下载 `dsh-memory-skill-x.y.z.zip`，解压后于解压目录执行 `install.ps1` / `install.sh`（包内自带 `skill/` 目录）。
+在 [Releases](https://github.com/jlh775835868/jaye-memory-skill/releases) 下载 `dsh-memory-skill-x.y.z.zip`，解压后于解压目录执行 `install.ps1` / `install.sh`（包内自带 `skill/` 目录）。
 
 ### 两种安装模式
 

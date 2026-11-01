@@ -7,14 +7,14 @@
 完整仓库 clone 后，在 `packaging/` 下运行安装脚本即可（会自动使用 `../skills/memory`，不必先打 zip）：
 
 ```powershell
-git clone https://github.com/<你的用户名>/dsh-memory-skill.git
-cd dsh-memory-skill\packaging
+git clone https://github.com/jlh775835868/jaye-memory-skill.git
+cd jaye-memory-skill\packaging
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 ```bash
-git clone https://github.com/<你的用户名>/dsh-memory-skill.git
-cd dsh-memory-skill/packaging && ./install.sh
+git clone https://github.com/jlh775835868/jaye-memory-skill.git
+cd jaye-memory-skill/packaging && ./install.sh
 ```
 
 ## 装在哪：两种模式
