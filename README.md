@@ -113,18 +113,7 @@ cp memory/MEMORY.md memory/config.yml ~/.dsh/memory/
 
 Windows 上命令名用 `python`（`python3` 可能是应用商店存根）。
 
-## Git 提交身份（GitHub 本仓库）
-
-全局 Git 配置（`user.name=jaye`、`user.email=k775835868@163.com`，以及 `credential.https://gitee.com`）面向**码云等其它仓库**。
-
-**仅在本仓库**已设置本地覆盖，提交会显示为 GitHub 账号，不与码云混用：
-
-| 项 | 值 |
-| --- | --- |
-| `user.name` | `cj` |
-| `user.email` | `jlh775835868@users.noreply.github.com` |
-
-查看：`git config --local --list`。其它目录仍用全局配置。发版说明见 [CHANGELOG.md](CHANGELOG.md)。
+各版本差异见仓库根目录 [CHANGELOG.md](CHANGELOG.md)（与 Git tag 对应；GitHub 上也可在 [Releases](https://github.com/jlh775835868/jaye-memory-skill/releases) 粘贴同一段说明）。
 
 ## 打包
 
