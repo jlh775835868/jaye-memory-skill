@@ -121,7 +121,7 @@ Windows 上命令名用 `python`（`python3` 可能是应用商店存根）。
 
 | 项 | 值 |
 | --- | --- |
-| `user.name` | `jlh775835868` |
+| `user.name` | `cj` |
 | `user.email` | `jlh775835868@users.noreply.github.com` |
 
 查看：`git config --local --list`。其它目录仍用全局配置。发版说明见 [CHANGELOG.md](CHANGELOG.md)。
