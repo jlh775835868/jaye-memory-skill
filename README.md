@@ -118,7 +118,7 @@ Windows 上命令名用 `python`（`python3` 可能是应用商店存根）。
 ## 打包
 
 ```powershell
-.\build-package.ps1                 # 产出 dist/dsh-memory-skill-0.0.1.zip
+.\build-package.ps1                 # 产出 dist/dsh-memory-skill-0.0.2.zip
 .\build-package.ps1 -Version 0.2.0  # 换版本号
 ```
 

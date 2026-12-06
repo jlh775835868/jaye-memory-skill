@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-06
+
+检索相关性修复（tag `v0.0.2`）。
+
 ### Fixed
 
 - 检索相关性：`score_record` 增加相关性门槛——query 的 token 在 `key` / `tags` / `value` 上一个都没命中时直接判 0 分，不再靠 `verified`、来源、新鲜度、`hit_count` 这些与 query 无关的固定加分拿到 5 分以上底线分。此前任何查询都会返回全部记录，`score <= 0` 的过滤形同虚设。
