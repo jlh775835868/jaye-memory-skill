@@ -569,11 +569,13 @@ def resolve_conflict(new_meta: dict, old: dict) -> str:
 # ---------------------------------------------------------------- 检索
 
 def tokenize(query: str):
-    parts = re.split(r"[\s,，、;；]+", query.lower())
-    tokens = [p for p in parts if p]
+    # 归一化全角 ASCII，避免「ＡＢＣ」与「abc」因宽度不同互相匹配不到。
+    normalized = unicodedata.normalize("NFKC", query).lower()
+    parts = re.split(r"[\s,，、;；.。:：/\\|]+", normalized)
+    tokens = [p for p in parts if p.strip()]
     if not tokens:
-        tokens = [query.lower()]
-    return tokens[:8]
+        tokens = [normalized.strip()]
+    return [token for token in tokens[:8] if token]
 
 
 def score_record(record: dict, tokens, today_date: date) -> tuple[float, list[str]]:
@@ -597,6 +599,12 @@ def score_record(record: dict, tokens, today_date: date) -> tuple[float, list[st
     if value_hits:
         score += 3 * min(value_hits, 3)
         hits.append("value")
+    # 相关性门槛：query 的 token 在 key/tag/value 上一个都没命中时直接出局。
+    # 否则 verified / source / 新鲜度 / hit_count 这些与 query 无关的固定加分
+    # 会给任何记录一个 5 分以上的底线分，使 cmd_search 的 `score <= 0` 过滤失效，
+    # 无关查询也返回全部记录，并把命中计数与 last_used_at 一并污染。
+    if not hits:
+        return 0.0, []
     if record.get("verified"):
         score += 3
         hits.append("verified")

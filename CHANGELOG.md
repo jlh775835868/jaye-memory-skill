@@ -6,6 +6,16 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- 检索相关性：`score_record` 增加相关性门槛——query 的 token 在 `key` / `tags` / `value` 上一个都没命中时直接判 0 分，不再靠 `verified`、来源、新鲜度、`hit_count` 这些与 query 无关的固定加分拿到 5 分以上底线分。此前任何查询都会返回全部记录，`score <= 0` 的过滤形同虚设。
+- 顺带修掉两个由此引发的副作用：无关查询不再把每条被展示记录的 `hit_count` 加一并重写文件、刷新 `last_used_at`；`--include-expired` 等翻页参数也不会再把无关记录捞回来。
+- `tokenize` 先做 NFKC 归一化，全角字符可正常匹配；分词结果过滤空串，并补上 `.` `:` `/` `\` `|` 作为分隔符。
+
+### Added
+
+- `tests/验收用例.py` 新增 A13：无关查询必须返回「未命中任何记录」，且不得增加 `hit_count`。
+
 ### Removed
 
 - README 中误写入的本地 Git / 其它托管平台账号说明（仅属维护者本机配置，不属于项目文档）。

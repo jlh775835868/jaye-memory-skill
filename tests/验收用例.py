@@ -199,12 +199,28 @@ def main() -> int:
     gone = target not in {entry["id"] for entry in payload["records"]}
     check("A12 归档", code == 0 and archived and gone, f"out={out} archived={archived} gone={gone}")
 
+    # A13 无关查询不得命中（相关性门槛）
+    # 固定加分（verified / source / 新鲜度 / hit_count）曾让任何记录都有 ≥5 的底线分，
+    # 使无关查询也返回全部记录，并污染 hit_count 与 last_used_at。
+    home, project = fresh("A13")
+    run(home, project, "add", "--type", "preference", "--key", "agent.visual-review",
+        "--value", "声称图或页面完成前必须实际截图复核", "--source", "user-explicit",
+        "--verified", "--tags", "review,verification,ui")
+    code_hit, out_hit, _ = run(home, project, "search", "截图")
+    code_miss, out_miss, _ = run(home, project, "search", "zzz9999 qqqq8888")
+    hits_after = read_meta(records(home)[0]).get("hit_count")
+    check("A13 无关查询不命中",
+          code_hit == 0 and "agent.visual-review" in out_hit
+          and code_miss == 0 and "未命中任何记录" in out_miss
+          and hits_after == "1",
+          f"hit={code_hit}/{out_hit!r} miss={code_miss}/{out_miss!r} hit_count={hits_after}")
+
     shutil.rmtree(TMP)
     print()
     if failures:
         print(f"失败 {len(failures)} 项")
         return 1
-    print("A1–A12 全部通过")
+    print("A1–A13 全部通过")
     return 0
 
 
