@@ -6,14 +6,6 @@
     [switch]$PurgeData
 )
 
-# 同 install.ps1：中文提示与 UTF-8 约定需要 PowerShell 7，5.1 直接拒绝而不是半执行。
-if ($PSVersionTable.PSVersion.Major -lt 7) {
-    Write-Host "本脚本需要 PowerShell 7（pwsh），当前版本：$($PSVersionTable.PSVersion)" -ForegroundColor Red
-    Write-Host "请改用：pwsh -File `"$PSCommandPath`"" -ForegroundColor Yellow
-    Write-Host "安装 PowerShell 7：winget install --id Microsoft.PowerShell" -ForegroundColor Yellow
-    exit 1
-}
-
 $ErrorActionPreference = "Stop"
 
 if ($Shared) {

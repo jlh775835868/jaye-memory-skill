@@ -6,6 +6,22 @@
 
 ## [Unreleased]
 
+## [0.0.4] - 2026-12-06
+
+回退 `0.0.3` 中引入的 PowerShell 版本门禁（tag `v0.0.4`）。
+
+`0.0.3` 除了修 BOM，还加了「非 PowerShell 7 一律拒绝」的入口检查。实测表明这一步是多余的：脚本以 UTF-8 BOM 保存后，Windows PowerShell 5.1 能完整跑通安装、卸载，中文提示与生成的 `AGENTS.md` 导航块都正常；`memory.py` 自身有 `sys.stdout.reconfigure(encoding="utf-8")`，两个版本下中文输出均正常。门禁把一个原本可用的环境挡住了。
+
+### Removed
+
+- `install.ps1` / `uninstall.ps1` 的 `$PSVersionTable.PSVersion.Major -lt 7` 入口检查。
+- 两份 README 中「Windows 上必须用 PowerShell 7」的说明，改为「5.1 与 7 均可运行」。
+
+### Changed
+
+- 文档中的安装命令回退为 `powershell -ExecutionPolicy Bypass -File .\install.ps1`，并注明偏好 `pwsh` 的可以换成 `pwsh -File`。
+- `UTF-8 BOM` 与 `.gitattributes` 两项保留，它们是 `0.0.3` 中真正有效的修复。
+
 ## [0.0.3] - 2026-12-06
 
 安装脚本在 Windows PowerShell 5.1 下的兼容性修复（tag `v0.0.3`）。
@@ -13,11 +29,12 @@
 ### Fixed
 
 - `packaging/install.ps1` / `uninstall.ps1` 在 Windows PowerShell 5.1 下会因文件是 UTF-8 无 BOM 而被按 ANSI 读取，中文提示全部乱码，`install.ps1` 里的中文字符串被解析成语法错误，报出十几条无关的 `ParserError` 而不是有用的失败原因。
-- 两个脚本现在改存为 UTF-8 BOM，5.1 也能正确识别编码；并在开头加版本门禁，`$PSVersionTable.PSVersion.Major -lt 7` 时给出可操作的提示（含 `winget install --id Microsoft.PowerShell`）并 `exit 1`，不再产生半装状态。
+- 两个脚本改存为 UTF-8 BOM，5.1 也能正确识别编码。
 
 ### Added
 
 - `.gitattributes`：固定 `*.ps1` 为 `text eol=crlf`，避免 `core.autocrlf` 反复触发重规范化。
+- （`0.0.4` 已移除）入口的 PowerShell 7 版本门禁。
 
 ## [0.0.2] - 2026-12-06
 
