@@ -1,10 +1,20 @@
-param(
+﻿param(
     [string]$DshHome = (Join-Path $env:USERPROFILE ".dsh"),
     [string]$AgentsHome = "",
     [string]$DataHome = "",
     [switch]$Shared,
     [switch]$NoAgents
 )
+
+# 本脚本的提示文案是中文，且依赖 PowerShell 7 的 UTF-8 默认行为。
+# Windows PowerShell 5.1 即使能读到 BOM，也仍会按系统代码页处理子进程输出，
+# 与 memory.py 的 UTF-8 约定冲突，因此在这里明确拒绝，而不是留下半装状态。
+if ($PSVersionTable.PSVersion.Major -lt 7) {
+    Write-Host "本脚本需要 PowerShell 7（pwsh），当前版本：$($PSVersionTable.PSVersion)" -ForegroundColor Red
+    Write-Host "请改用：pwsh -File `"$PSCommandPath`"" -ForegroundColor Yellow
+    Write-Host "安装 PowerShell 7：winget install --id Microsoft.PowerShell" -ForegroundColor Yellow
+    exit 1
+}
 
 $ErrorActionPreference = "Stop"
 

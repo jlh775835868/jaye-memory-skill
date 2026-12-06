@@ -1,0 +1,4 @@
+# PowerShell 脚本用 CRLF 换行（Windows 约定）。
+# 文件本身以 UTF-8 BOM 保存，让 Windows PowerShell 5.1 也能正确识别编码；
+# 脚本内部另有版本门禁，在 5.1 下会明确拒绝执行，而不是产生乱码语法错误。
+*.ps1 text eol=crlf
