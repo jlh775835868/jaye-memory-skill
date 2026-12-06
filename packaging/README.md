@@ -9,7 +9,7 @@
 ```powershell
 git clone https://github.com/jlh775835868/jaye-memory-skill.git
 cd jaye-memory-skill\packaging
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+pwsh -File .\install.ps1
 ```
 
 ```bash
@@ -34,22 +34,24 @@ cd jaye-memory-skill/packaging && ./install.sh
 
 ## Windows
 
+必须用 **PowerShell 7（`pwsh`）**。Windows PowerShell 5.1 会按 ANSI 读取脚本里的中文，且 `memory.py` 的 UTF-8 输出在 5.1 下会乱码，因此脚本入口会直接拒绝执行并提示安装方式（`winget install --id Microsoft.PowerShell`）。
+
 ```powershell
 # DSH 专用
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+pwsh -File .\install.ps1
 
 # 通用（所有 agent）
-.\install.ps1 -Shared
+pwsh -File .\install.ps1 -Shared
 
 # 自定义
-.\install.ps1 -DshHome "$env:USERPROFILE\.dsh" -DataHome "D:\记忆库"
-.\install.ps1 -Shared -AgentsHome D:\shared-agents
+pwsh -File .\install.ps1 -DshHome "$env:USERPROFILE\.dsh" -DataHome "D:\记忆库"
+pwsh -File .\install.ps1 -Shared -AgentsHome D:\shared-agents
 
 # 只装 skill，不动 AGENTS.md
-.\install.ps1 -NoAgents
+pwsh -File .\install.ps1 -NoAgents
 
 # 卸载（默认保留记忆库；加 -PurgeData 一起删；共享模式加 -Shared）
-.\uninstall.ps1
+pwsh -File .\uninstall.ps1
 ```
 
 ## macOS / Linux

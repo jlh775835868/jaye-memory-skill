@@ -58,7 +58,7 @@ flowchart TD
 ```powershell
 git clone https://github.com/jlh775835868/jaye-memory-skill.git
 cd jaye-memory-skill\packaging
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+pwsh -File .\install.ps1
 ```
 
 ```bash
@@ -69,11 +69,11 @@ chmod +x install.sh && ./install.sh
 
 安装脚本会优先用仓库里的 `skills/memory/`（无需先打包 zip）；重复执行只更新 skill 文件，**不覆盖**已有 `records/`。升级后若 `AGENTS.md` 里导航块有变，脚本会替换 `<!-- dsh-memory:begin/end -->` 之间内容。
 
-发布新版本：更新 [CHANGELOG.md](CHANGELOG.md) 的 `[Unreleased]` → 新版本号与日期，打 tag（如 `v0.0.2`），`git push origin main --tags`；他人 `git pull` 后在 `packaging/` 再跑一遍安装脚本即可。
+发布新版本：更新 [CHANGELOG.md](CHANGELOG.md) 的 `[Unreleased]` → 新版本号与日期，打 tag（如 `v0.0.3`），`git push origin main --tags`；他人 `git pull` 后在 `packaging/` 再跑一遍安装脚本即可。
 
 ### 从 zip 安装
 
-在 [Releases](https://github.com/jlh775835868/jaye-memory-skill/releases) 下载 `dsh-memory-skill-x.y.z.zip`，解压后于解压目录执行 `install.ps1` / `install.sh`（包内自带 `skill/` 目录）。
+在 [Releases](https://github.com/jlh775835868/jaye-memory-skill/releases) 下载 `dsh-memory-skill-x.y.z.zip`，解压后于解压目录执行 `pwsh -File .\install.ps1` / `./install.sh`（包内自带 `skill/` 目录）。
 
 ### 两种安装模式
 
@@ -88,17 +88,19 @@ chmod +x install.sh && ./install.sh
 
 ```powershell
 # DSH 专用（推荐，当前场景）— 在 packaging 目录下执行
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+pwsh -File .\install.ps1
 
 # 通用：所有 agent 共用
-.\install.ps1 -Shared
+pwsh -File .\install.ps1 -Shared
 
 # 只装 skill，不动 AGENTS.md
-.\install.ps1 -NoAgents
+pwsh -File .\install.ps1 -NoAgents
 
 # 卸载（-PurgeData 连数据一起删；共享模式加 -Shared）
-.\uninstall.ps1 [-PurgeData]
+pwsh -File .\uninstall.ps1 [-PurgeData]
 ```
+
+Windows 上必须用 **PowerShell 7（`pwsh`）**。Windows PowerShell 5.1 会按 ANSI 读取脚本的中文提示，且 `memory.py` 的 UTF-8 输出在 5.1 下会乱码，因此脚本会在入口直接拒绝执行并提示安装方式（`winget install --id Microsoft.PowerShell`）。
 
 macOS / Linux 用 `install.sh`（`DSH_HOME`、`AGENTS_HOME`、`SHARED=1`、`NO_AGENTS=1` 控制）。
 
@@ -118,7 +120,7 @@ Windows 上命令名用 `python`（`python3` 可能是应用商店存根）。
 ## 打包
 
 ```powershell
-.\build-package.ps1                 # 产出 dist/dsh-memory-skill-0.0.2.zip
+.\build-package.ps1                 # 产出 dist/dsh-memory-skill-0.0.3.zip
 .\build-package.ps1 -Version 0.2.0  # 换版本号
 ```
 

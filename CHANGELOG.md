@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-06
+
+安装脚本在 Windows PowerShell 5.1 下的兼容性修复（tag `v0.0.3`）。
+
 ### Fixed
 
 - `packaging/install.ps1` / `uninstall.ps1` 在 Windows PowerShell 5.1 下会因文件是 UTF-8 无 BOM 而被按 ANSI 读取，中文提示全部乱码，`install.ps1` 里的中文字符串被解析成语法错误，报出十几条无关的 `ParserError` 而不是有用的失败原因。
