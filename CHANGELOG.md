@@ -6,6 +6,15 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `packaging/install.ps1` / `uninstall.ps1` 在 Windows PowerShell 5.1 下会因文件是 UTF-8 无 BOM 而被按 ANSI 读取，中文提示全部乱码，`install.ps1` 里的中文字符串被解析成语法错误，报出十几条无关的 `ParserError` 而不是有用的失败原因。
+- 两个脚本现在改存为 UTF-8 BOM，5.1 也能正确识别编码；并在开头加版本门禁，`$PSVersionTable.PSVersion.Major -lt 7` 时给出可操作的提示（含 `winget install --id Microsoft.PowerShell`）并 `exit 1`，不再产生半装状态。
+
+### Added
+
+- `.gitattributes`：固定 `*.ps1` 为 `text eol=crlf`，避免 `core.autocrlf` 反复触发重规范化。
+
 ## [0.0.2] - 2026-12-06
 
 检索相关性修复（tag `v0.0.2`）。
